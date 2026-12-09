@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To My Greatest Love ♡</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, serif;
+    background: linear-gradient(135deg, #e9d5ff, #f5e8ff, #d8c2f5);
+    color: #604477;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 15px;
+    position: relative;
+}
+
+.card {
+    width: 100%;
+    max-width: 430px;
+    padding: 30px 23px;
+    border-radius: 25px;
+    background: rgba(255,255,255,0.68);
+    box-shadow: 0 10px 35px rgba(105,65,140,0.17);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.8);
+    position: relative;
+    z-index: 2;
+}
+
+.chick {
+    font-size: 48px;
+    animation: bounce 2s infinite;
+}
+
+h1 {
+    font-size: 29px;
+    margin: 12px 0;
+    color: #8055a5;
+}
+
+.subtitle {
+    font-size: 17px;
+    letter-spacing: 1px;
+    margin-bottom: 18px;
+}
+
+.name {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 10px 0 5px;
+}
+
+.nickname {
+    font-size: 15px;
+    color: #a17bc0;
+}
+
+.intro {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 22px 0;
+}
+
+.envelope {
+    width: 145px;
+    height: 95px;
+    margin: 28px auto;
+    background: #c7a5e8;
+    position: relative;
+    border-radius: 7px;
+    box-shadow: 0 5px 15px #b99bd2;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 72px solid transparent;
+    border-right: 72px solid transparent;
+    border-top: 55px solid #a77acb;
+    transform-origin: top;
+    transition: transform 0.7s;
+    z-index: 2;
+}
+
+.envelope.open:before {
+    transform: rotateX(180deg);
+}
+
+.envelope:after {
+    content: "♡";
+    position: absolute;
+    font-size: 30px;
+    color: white;
+    top: 30px;
+    left: 57px;
+    z-index: 3;
+}
+
+button {
+    background: #a77acb;
+    color: white;
+    border: none;
+    padding: 14px 27px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(130,85,165,0.25);
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #8e62b5;
+    transform: scale(1.04);
+}
+
+.letter {
+    display: none;
+    text-align: left;
+    margin-top: 25px;
+    padding: 23px 18px;
+    background: #fffaff;
+    border-radius: 18px;
+    line-height: 1.9;
+    font-size: 14px;
+    color: #59446b;
+    animation: appear 1s ease;
+    white-space: pre-line;
+}
+
+.letter h2 {
+    text-align: center;
+    color: #9669b8;
+    font-size: 22px;
+    margin-top: 0;
+}
+
+.final-line {
+    text-align: center;
+    color: #a06bc5;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.7;
+    animation: glow 2s infinite alternate;
+}
+
+.signature {
+    text-align: right;
+    color: #9669b8;
+    font-style: italic;
+    margin-top: 25px;
+}
+
+.footer {
+    margin-top: 23px;
+    font-size: 12px;
+    color: #a17bc0;
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    font-size: 20px;
+    animation: floatUp 9s linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% { opacity: 0.8; }
+    100% {
+        transform: translateY(-110vh) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 3px #e6c8ff; }
+    to { text-shadow: 0 0 13px #c18bea; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="card">
+
+    <div class="chick">🐥</div>
+
+    <h1>Hi, Love! ♡</h1>
+    <div class="subtitle">To My Greatest Love</div>
+
+    <div class="name">Alexssa Eulyn Bernardo</div>
+    <div class="nickname">"AE" 💜</div>
+
+    <p class="intro">
+        I made this little website just for you, so you can read everything I've been wanting to say.
+        I don't know if you'll ever open it, but I hope you take a little time to read what's inside.
+        Every word here came from my heart. 💜
+    </p>
+
+    <div class="envelope" id="envelope"></div>
+
+    <button id="openButton" onclick="openLetter()">
+        Open my letter ♡
+    </button>
+
+    <div class="letter" id="letter">
+        <h2>To My Greatest Love ♡</h2>
+
+To my greatest love, AE. ❤️
+
+I don't know where life has taken you now, or how your days have been without me. But sometimes, I still catch myself wondering if you're happy, if you're doing okay, and if life has been kind to you.
+
+Alam mo, ang hirap palang masanay na wala na yung taong dati mong gustong makasama sa lahat ng bagay. There are moments when I wish I could go back, even just for a little while, to experience the happiness we once had. Yung mga simpleng bagay na dati normal lang sa atin, ngayon memories na lang na hindi ko basta kayang kalimutan.
+
+I've tried to keep myself busy, to focus on other things, and to convince myself that everything is already okay. Pero may mga araw talaga na kahit anong gawin ko, ikaw pa rin ang hinahanap ng isip ko. I miss you in ways I don't always know how to explain.
+
+Before this year ends, I want you to know that I still wish beautiful things for you. Sana matupad mo lahat ng pangarap mo. Sana dumating yung mga araw na wala ka nang kailangang ipag-alala. Sana kahit hindi ako ang dahilan, marami ka pa ring dahilan para ngumiti.
+
+I'm sorry for all the things that didn't work out between us. Maybe we loved each other at a time when life wasn't ready to let us stay together. Maybe some stories aren't meant to have the ending we prayed for.
+
+But please, never think that what we had meant nothing to me. You were once my favorite person, my greatest love, and someone I genuinely imagined a future with. And even if that future never happened, I will never regret having you in my life.
+
+I wish I could tell you all of this personally, but for now, these words will have to do. I made this little website because there are things my heart still wants to say, and I wanted you to have a place where you could read them.
+
+Advance Merry Christmas, love. If Christmas wishes really come true, I hope yours is filled with peace, genuine happiness, and everything your heart has been quietly asking for.
+
+Please take care of yourself. Kumain ka nang maayos, magpahinga ka kapag pagod ka, and don't be too hard on yourself. I hope life is gentle with you, especially on the days when things get difficult.
+
+And if someday you remember me, I hope you remember that there was someone who sincerely wished to see you happy, even from a distance.
+
+I may no longer have a place in your life, but I will always be grateful that, once upon a time, I had a place in your heart.
+
+And if life ever gave me another chance to choose, kahit alam kong hindi magiging madali ang lahat, ikaw pa rin. Sa dami ng taong maaari kong makilala, ikaw pa rin ang pipiliin ng puso ko. Because if there's one person I would choose all over again, it would still be you.
+
+        <p class="final-line">
+            Kung may pipiliin man ako,<br>
+            ikaw pa rin. ❤️<br>
+            Always you. ♡
+        </p>
+
+Merry Christmas, my greatest love. You will always be a beautiful part of my story.
+
+With all the love I never knew how to put into words,
+
+        <div class="signature">
+            @alyssa_ori 💜
+        </div>
+    </div>
+
+    <div class="footer">
+        Made with love, just for you. 🐣
+    </div>
+
+</div>
+</div>
+
+<script>
+function openLetter() {
+    const letter = document.getElementById("letter");
+    const envelope = document.getElementById("envelope");
+    const button = document.getElementById("openButton");
+
+    letter.style.display = "block";
+    envelope.classList.add("open");
+    button.style.display = "none";
+
+    setTimeout(() => {
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    }, 200);
+}
+
+const decorations = ["💜", "♡", "🐥", "✨", "💗", "🐣"];
+
+function createFloating() {
+    const item = document.createElement("div");
+    item.className = "floating";
+    item.innerHTML = decorations[
+        Math.floor(Math.random() * decorations.length)
+    ];
+
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.animationDuration = (6 + Math.random() * 6) + "s";
+    item.style.fontSize = (14 + Math.random() * 15) + "px";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => {
+        item.remove();
+    }, 12000);
+}
+
+setInterval(createFloating, 700);
+</script>
+
+</body>
+</html>
